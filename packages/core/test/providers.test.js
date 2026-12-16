@@ -97,7 +97,7 @@ test('a hosted provider with no key fails before it sends anything', async () =>
 });
 
 test('a key pasted into apiKeyEnv is caught, and never echoed back', async () => {
-  const key = 'sk-or-v1-2f55c9a5de610d3475826159ea58892855b79aa98026cc73acf5762';
+  const key = 'sk-or-v1-0123456789abcdef0123456789abcdef0123456789abcdef0123456';
   const provider = createProvider(
     ai({ provider: 'openai', model: 'x', baseUrl: 'https://openrouter.ai/api/v1', apiKeyEnv: key }),
     secrets({}),

@@ -1152,7 +1152,7 @@ test('`ppr ai key` repairs a config that has the key pasted into it', async () =
   await withVault(async (dir) => {
     const configFile = join(dir, '.xdg', 'ppr', 'config.json');
     await mkdir(dirname(configFile), { recursive: true });
-    const key = 'sk-or-v1-2f45c9a5de610d3475826159ea58892955b79aa98026cc73acf5764';
+    const key = 'sk-or-v1-0123456789abcdef0123456789abcdef0123456789abcdef0123456';
     await writeFile(
       configFile,
       // The mistake: apiKeyEnv holding the key rather than a variable name.

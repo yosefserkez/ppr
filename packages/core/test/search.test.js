@@ -72,7 +72,7 @@ test('config paths read, write, and coerce types', () => {
 
 test('a key pasted where a variable name belongs is refused, not written', () => {
   const config = structuredClone(DEFAULT_CONFIG);
-  const key = 'sk-or-v1-2f45c9a5de610d3475826159ea58892955b79aa98026cc73acf5764';
+  const key = 'sk-or-v1-0123456789abcdef0123456789abcdef0123456789abcdef0123456';
 
   assert.throws(() => setPath(config, 'ai.apiKeyEnv', key), /name of an environment variable/);
   assert.throws(() => setPath(config, 'transcribe.apiKeyEnv', key), /name of an environment variable/);
