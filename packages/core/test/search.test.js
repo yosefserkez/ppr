@@ -77,7 +77,7 @@ test('a key pasted where a variable name belongs is refused, not written', () =>
   assert.throws(() => setPath(config, 'ai.apiKeyEnv', key), /name of an environment variable/);
   assert.throws(() => setPath(config, 'transcribe.apiKeyEnv', key), /name of an environment variable/);
   // Google's keys have no punctuation to give them away, so length and case do.
-  assert.throws(() => setPath(config, 'ai.apiKeyEnv', 'AIzaSyD3f8kQ2mNp7rT1vX9wY4zA6bC0eF5gH2j'), /not the key itself/);
+  assert.throws(() => setPath(config, 'ai.apiKeyEnv', 'AIzaNotARealKeyNotARealKeyNotARealKey00'), /not the key itself/);
 
   // Real variable names still go through, including the unfashionable ones.
   for (const name of ['OPENROUTER_API_KEY', 'my_key', '_KEY2']) {
@@ -149,7 +149,7 @@ test('a plugin keeps its settings where the user already looks', () => {
 
 test('a secret is refused under plugins too, because a vault is in git', () => {
   const config = structuredClone(DEFAULT_CONFIG);
-  const secret = 'sk-live-2f45c9a5de610d3475826159ea58892955b79aa98026cc73';
+  const secret = 'sk-live-0123456789abcdef0123456789abcdef0123456789abcdef';
 
   for (const key of [
     'plugins.todoist.token',
