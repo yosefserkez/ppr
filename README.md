@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+  <img src="assets/logo.svg" alt="ppr logo" width="96">
+</picture>
+
 # ppr
 
 Local-first notes, logs, and brain dumps. Plain markdown on your disk, a CLI that
